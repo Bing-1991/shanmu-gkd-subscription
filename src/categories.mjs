@@ -39,5 +39,15 @@ export default [
     "key": 7,
     "name": "局部广告",
     "enable": false
+  },
+  {
+    "key": 8,
+    "name": "分段广告",
+    "enable": false
+  },
+  {
+    "key": 9,
+    "name": "其他",
+    "enable": false
   }
 ];

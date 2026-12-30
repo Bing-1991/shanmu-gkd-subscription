@@ -2,7 +2,7 @@
 export default {
   "id": 880202612,
   "name": "杉木的 GKD 订阅",
-  "version": 2,
+  "version": 3,
   "author": "杉木",
   "checkUpdateUrl": "./gkd.version.json5"
 };

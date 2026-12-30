@@ -5,7 +5,7 @@ export default [
     "name": "开屏广告-全局",
     "desc": "关闭打开应用时的开屏广告",
     "fastQuery": true,
-    "matchTime": 10000,
+    "matchTime": 8000,
     "actionMaximum": 2,
     "actionCd": 800,
     "resetMatch": "app",
@@ -17,16 +17,31 @@ export default [
           "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
           "[text*=\"跳過\"][text.length<10][width<500 && height<300][visibleToUser=true]",
           "[desc*=\"跳过\"][desc.length<10][width<500 && height<300][visibleToUser=true]",
+          "[desc*=\"跳過\"][desc.length<10][width<500 && height<300][visibleToUser=true]",
+          "[text=\"关闭广告\"][visibleToUser=true]",
+          "[desc=\"关闭广告\"][visibleToUser=true]",
           "[id$=\"tt_splash_skip_btn\"][visibleToUser=true]",
-          "[id*=\"splash_skip\"][visibleToUser=true]",
-          "[id*=\"skip_ad\"][visibleToUser=true]",
-          "[text~=\"(?is).*skip.*\"][text.length<12][width<500 && height<300][visibleToUser=true]"
+          "[vid=\"count_down\"][text*=\"跳过\"][visibleToUser=true]",
+          "[vid*=\"splash_skip\"][visibleToUser=true]",
+          "[vid*=\"skip_ad\"][visibleToUser=true]",
+          "[vid=\"skip_btn\"][visibleToUser=true]",
+          "[vid=\"tv_skip\"][visibleToUser=true]",
+          "[vid=\"iv_skip\"][visibleToUser=true]",
+          "[vid=\"btn_skip\"][visibleToUser=true]",
+          "[vid=\"ad_skip\"][visibleToUser=true]",
+          "@[clickable=true][childCount<2][width<300 && height<200][visibleToUser=true] - [text=\"互动广告\"][visibleToUser=true]",
+          "[text~=\"(?is).*skip.*\"][text.length<12][width<500 && height<300][visibleToUser=true]",
+          "[desc~=\"(?is).*skip.*\"][desc.length<12][width<500 && height<300][visibleToUser=true]"
         ],
         "excludeMatches": "([text*=\"搜索\" || text=\"历史记录\" || text=\"书签\"][text.length<10][visibleToUser=true])"
       }
     ],
     "order": -10,
-    "disableIfAppGroupMatch": "开屏广告"
+    "disableIfAppGroupMatch": "开屏广告",
+    "forcedTime": 8000,
+    "priorityTime": 8000,
+    "actionCdKey": 0,
+    "actionMaximumKey": 0
   },
   {
     "key": 1,
@@ -68,7 +83,9 @@ export default [
         "name": "关闭青少年模式提示",
         "anyMatches": [
           "@[text=\"我知道了\"][visibleToUser=true] < * > [text*=\"青少年\"][visibleToUser=true]",
-          "@[text=\"知道了\"][visibleToUser=true] < * > [text*=\"未成年\"][visibleToUser=true]"
+          "@[text=\"知道了\"][visibleToUser=true] < * > [text*=\"未成年\"][visibleToUser=true]",
+          "@[text=\"关闭\"][visibleToUser=true] < * > [text*=\"青少年模式\"][visibleToUser=true]",
+          "@[desc=\"关闭\"][visibleToUser=true] < * > [text*=\"青少年\"][visibleToUser=true]"
         ]
       }
     ],
@@ -89,8 +106,11 @@ export default [
         "name": "关闭通知开启提示",
         "anyMatches": [
           "[text=\"暂不开启\"][visibleToUser=true]",
+          "[text=\"以后开启\"][visibleToUser=true]",
           "@[text=\"暂不\"][visibleToUser=true] < * > [text*=\"通知\"][visibleToUser=true]",
-          "@[text=\"以后再说\"][visibleToUser=true] < * > [text*=\"通知\"][visibleToUser=true]"
+          "@[text=\"以后再说\"][visibleToUser=true] < * > [text*=\"通知\"][visibleToUser=true]",
+          "@[text=\"不开启\"][visibleToUser=true] < * > [text*=\"通知\"][visibleToUser=true]",
+          "@[desc=\"关闭\"][visibleToUser=true] < * > [text*=\"开启通知\"][visibleToUser=true]"
         ]
       }
     ],
@@ -112,6 +132,7 @@ export default [
         "anyMatches": [
           "[text=\"暂不评价\"][visibleToUser=true]",
           "@[text=\"以后再说\"][visibleToUser=true] < * > [text*=\"评价\"][visibleToUser=true]",
+          "@[text=\"不再提醒\"][visibleToUser=true] < * > [text*=\"好评\"][visibleToUser=true]",
           "[text=\"残忍拒绝\"][visibleToUser=true]"
         ]
       }
