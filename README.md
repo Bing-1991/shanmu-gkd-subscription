@@ -1,6 +1,6 @@
 # 杉木的 GKD 订阅
 
-以杉木命名的自建 GKD 订阅。订阅名 **杉木的 GKD 订阅**，作者 **杉木**，id `880202612`，当前 version 2。
+以杉木命名的自建 GKD 订阅。订阅名 **杉木的 GKD 订阅**，作者 **杉木**，id `880202612`，当前 version 3。
 
 与 id667 社区订阅的关系：那份保留原名作大底座并自动更新；这份是你自己的订阅，名字、规则、开关都归你控制。两者可在 GKD 里并存。
 
@@ -30,11 +30,11 @@ shanmu-gkd-subscription/
 
 ## 托管成链接订阅（可自动更新）
 
-1. 在 GitHub 账号 `Bing-1991` 下新建公开仓库 `shanmu-gkd-subscription`，把本项目推上去（仓库须公开，GKD 才能免登录拉取订阅）。
+1. 在 GitHub 新建仓库（例如 `shanmu-gkd-subscription`），把本项目推上去。
 2. 订阅链接用 raw 地址：
-   `https://raw.githubusercontent.com/Bing-1991/shanmu-gkd-subscription/main/dist/gkd.json5`
+   `https://raw.githubusercontent.com/<你的用户名>/shanmu-gkd-subscription/main/dist/gkd.json5`
 3. 国内加速可用 jsDelivr：
-   `https://cdn.jsdelivr.net/gh/Bing-1991/shanmu-gkd-subscription@main/dist/gkd.json5`
+   `https://cdn.jsdelivr.net/gh/<你的用户名>/shanmu-gkd-subscription@main/dist/gkd.json5`
 4. 以后改规则：改 `src/` → `src/subscription.mjs` 里 version +1 → 运行构建 → 提交推送。GKD 会通过同目录的 `gkd.version.json5` 检查更新。
 
 ## 改规则
@@ -55,4 +55,12 @@ node scripts/build.mjs   # 构建 dist/gkd.json5
 
 ## 覆盖与边界
 
-125 个应用条目、997 个规则组；通用选择器覆盖标准跳过/关闭文案。激励视频、自绘界面、网络层广告不在 GKD 能力范围内。精准化靠后续按你的应用列表与快照迭代。
+264 个应用条目、2635 个规则组；通用选择器覆盖标准跳过/关闭文案。激励视频、自绘界面、网络层广告不在 GKD 能力范围内。精准化靠后续按你的应用列表与快照迭代。
+
+## 更新日志
+
+### v3（2026-12-31）
+- 应用覆盖 125 → 264 个条目：新增 AI 助手（豆包、DeepSeek、Kimi、通义、元宝、ChatGPT、Claude、Gemini 等）、短视频极速版、短剧、社交、购物、出行、办公、资讯、健康、音乐、创作工具、游戏、厂商生态与更多银行/政务（默认禁用）。
+- 规则组 997 → 2635 组：新增「分段广告」「其他」分类，每应用 10 组。
+- 选择器增强：开屏新增 count_down、skip_btn、tv_skip、iv_skip、btn_skip、ad_skip 等常见跳过按钮 id、互动广告旁侧关闭、繁体跳過、英文 skip 描述；弹窗新增 iv_close、img_close、btn_close、closeIv 等关闭 id；更新提示新增暂不升级、忽略此版本、英文 Not now/Later/Ignore 等文案。
+- 稳定性：开屏匹配窗口 10s → 8s，全局开屏加 forcedTime/priorityTime 与共享冷却，减少误触与重复点击；其余分类仍默认关闭，金融/支付/政务默认禁用，不点击同意/允许/支付/确认/提交。
