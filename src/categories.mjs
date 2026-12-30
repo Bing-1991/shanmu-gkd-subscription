@@ -1,0 +1,43 @@
+// 分类靠规则组名前缀捕获；只有开屏广告默认开启。
+export default [
+  {
+    "key": 0,
+    "name": "开屏广告",
+    "enable": true
+  },
+  {
+    "key": 1,
+    "name": "全屏广告",
+    "enable": false
+  },
+  {
+    "key": 2,
+    "name": "更新提示",
+    "enable": false
+  },
+  {
+    "key": 3,
+    "name": "青少年模式",
+    "enable": false
+  },
+  {
+    "key": 4,
+    "name": "通知提示",
+    "enable": false
+  },
+  {
+    "key": 5,
+    "name": "评价提示",
+    "enable": false
+  },
+  {
+    "key": 6,
+    "name": "权限提示",
+    "enable": false
+  },
+  {
+    "key": 7,
+    "name": "局部广告",
+    "enable": false
+  }
+];
