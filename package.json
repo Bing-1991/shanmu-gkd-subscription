@@ -1,6 +1,6 @@
 {
   "name": "shanmu-gkd-subscription",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "description": "杉木的 GKD 订阅（自建结构，无依赖构建）",
